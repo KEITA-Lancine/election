@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ cfg.title }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div><h2 class="fw-bold mb-1">{{ cfg.title }}</h2><p class="text-secondary mb-0">Consulter et gérer les enregistrements</p></div>
+  <a class="btn btn-primary" href="{{ url_for('add_record', table=table) }}">+ Ajouter</a>
+</div>
+<div class="card border-0 shadow-sm"><div class="card-body">
+{% if rows %}
+<div class="table-responsive"><table class="table table-hover align-middle">
+<thead><tr>{% for c in cfg.list %}<th>{{ c.replace('_',' ')|title }}</th>{% endfor %}<th class="text-end">Actions</th></tr></thead>
+<tbody>{% for row in rows %}<tr>
+{% for c in cfg.list %}<td>{{ row[c] if row[c] is not none else '—' }}</td>{% endfor %}
+<td class="text-end text-nowrap">
+<a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_record', table=table, record_id=row[cfg.pk]) }}">Modifier</a>
+<form class="d-inline" method="post" action="{{ url_for('delete_record', table=table, record_id=row[cfg.pk]) }}" onsubmit="return confirm('Confirmer la suppression ?')"><button class="btn btn-sm btn-outline-danger">Supprimer</button></form>
+</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty-state"><p class="mb-0">Aucun enregistrement pour le moment.</p></div>{% endif %}
+</div></div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Résultats{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-1">Résultats des élections</h2><p class="text-secondary mb-4">Nombre de votes enregistrés par candidat, selon la vue SQL `resultats`.</p>
+<div class="card border-0 shadow-sm"><div class="card-body">
+{% if rows %}<div class="table-responsive"><table class="table table-hover"><thead><tr><th>Élection</th><th>Candidat</th><th>Parti</th><th class="text-end">Voix</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.nom_election }}</td><td class="fw-semibold">{{ r.prenom_candidat }} {{ r.nom_candidat }}</td><td>{{ r.nom_parti or 'Indépendant' }}</td><td class="text-end fw-bold">{{ r.nombre_voix }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="text-secondary">Aucun résultat disponible.</p>{% endif %}
+</div></div>
+{% endblock %}

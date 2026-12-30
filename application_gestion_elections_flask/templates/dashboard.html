@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div><h2 class="fw-bold mb-1">Tableau de bord</h2><p class="text-secondary mb-0">Vue générale de votre système électoral</p></div>
+  <span class="badge text-bg-success p-2">Connecté en administrateur</span>
+</div>
+<div class="row g-3 mb-4">
+{% for label, value in counts.items() %}
+  <div class="col-6 col-md-4 col-xl-2"><div class="card stat-card h-100"><div class="card-body"><div class="text-secondary small">{{ label }}</div><div class="display-6 fw-bold">{{ value }}</div></div></div></div>
+{% endfor %}
+</div>
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Dernières élections</h5><a href="{{ url_for('table_list', table='elections') }}" class="btn btn-sm btn-outline-primary">Voir tout</a></div>
+    {% if recent %}
+    <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Élection</th><th>Statut</th><th>Début</th><th>Fin</th></tr></thead><tbody>
+    {% for r in recent %}<tr><td class="fw-semibold">{{ r.nom_election }}</td><td><span class="badge text-bg-secondary">{{ r.statut }}</span></td><td>{{ r.date_debut }}</td><td>{{ r.date_fin }}</td></tr>{% endfor %}
+    </tbody></table></div>
+    {% else %}<p class="text-secondary mb-0">Aucune élection enregistrée.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

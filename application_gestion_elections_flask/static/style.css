@@ -1,0 +1,12 @@
+body { background: #f5f7fb; color: #172033; }
+.navbar { box-shadow: 0 2px 12px rgba(18,38,63,.12); }
+.card { border-radius: 14px; }
+.stat-card { border: 0; box-shadow: 0 5px 20px rgba(30,50,90,.06); }
+.stat-card .display-6 { color: #174ea6; }
+.table thead th { color: #68758a; font-size: .82rem; text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
+.table td { vertical-align: middle; }
+.login-wrap { max-width: 460px; margin: 5vh auto; }
+.brand-icon { display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: #e8f0fe; color: #0d6efd; font-size: 1.8rem; font-weight: 800; }
+.form-card { max-width: 900px; }
+.empty-state { padding: 3rem 1rem; text-align: center; color: #738096; }
+footer { margin-top: 2rem; }
